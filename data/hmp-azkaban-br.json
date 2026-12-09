@@ -1,0 +1,859 @@
+{
+  "resourceName": "hmp-azkaban-br",
+  "displayName": "Azkaban Breakout",
+  "arenaName": "Hogwarts Highlands (Full World)",
+  "arenaWorldExtent": 2400,
+  "staging": {
+    "placeAllPlayersInAzkabanOnJoin": true,
+    "zoneName": "Azkaban Fortress Cellblocks",
+    "enforcePrisonClothing": true,
+    "uniformGearId": "gear_Outfit_119",
+    "uniformLabel": "Azkaban Prisoner Uniform + Coat (gear_Outfit_119 + gear_Back_135)",
+    "stripOuterCosmetics": true,
+    "lockClothingDuringMatch": true,
+    "pvpSafeInStaging": true,
+    "autoEnlistInQueue": true,
+    "enableLobbyMusic": true,
+    "enableLobbySubtitles": true,
+    "arrivalBannerText": "Remanded to Azkaban Fortress — Prison Attire Issued",
+    "stagingSpawns": [
+      {
+        "id": "stg-1",
+        "label": "Cellblock North-01",
+        "x": -1880,
+        "y": -1940,
+        "z": 68
+      },
+      {
+        "id": "stg-2",
+        "label": "Cellblock East-02",
+        "x": -1760,
+        "y": -1840,
+        "z": 68
+      },
+      {
+        "id": "stg-3",
+        "label": "Cellblock West-03",
+        "x": -1980,
+        "y": -1820,
+        "z": 68
+      },
+      {
+        "id": "stg-4",
+        "label": "Inner Rotunda Floor",
+        "x": -1865,
+        "y": -1855,
+        "z": 66
+      },
+      {
+        "id": "stg-5",
+        "label": "Lower Holding Tier",
+        "x": -1815,
+        "y": -1920,
+        "z": 62
+      },
+      {
+        "id": "stg-6",
+        "label": "South Cell Gallery",
+        "x": -1895,
+        "y": -1760,
+        "z": 64
+      }
+    ],
+    "profileUi": {
+      "enabled": true,
+      "panelTitle": "Azkaban Prisoner Profile",
+      "showOnJoinLobby": true,
+      "toggleKeybind": "P",
+      "showHouseAndWand": true,
+      "showWantedRank": true,
+      "showCareerStats": true,
+      "showLobbyLeaderboard": true,
+      "allowReadyToggle": true
+    },
+    "duelingPit": {
+      "enabled": true,
+      "label": "Azkaban Courtyard Dueling Pit",
+      "x": -1865,
+      "y": -1855,
+      "z": 66,
+      "radius": 120,
+      "allowedSpells": [
+        "Stupefy",
+        "Protego"
+      ],
+      "nonLethalAutoHeal": true,
+      "trackWarmupWins": true
+    }
+  },
+  "deployment": {
+    "deployInAirOnBroom": false,
+    "dropPattern": "flight_path",
+    "flightPathRandomAngleEachMatch": true,
+    "flightPathSpanRatio": 0.78,
+    "broomItemId": "BroomDarkWizard1",
+    "broomDisplayName": "Stolen Guard Broom",
+    "dropAltitude": 66,
+    "dropRingRadius": 1750,
+    "dropDurationSec": 5,
+    "dismountBroomOnLanding": false,
+    "fallDamageImmuneDuringDrop": true,
+    "wandItemId": "stolen_wand_azkaban",
+    "wandDisplayName": "Stolen Auror Wand",
+    "startingSpells": [
+      "Protego",
+      "Stupefy"
+    ],
+    "wipeExistingSpells": true,
+    "disableCombatWhileAirborne": false,
+    "deploymentBannerText": "Breakout Underway — Random Highlands Spawn · Broom Access Active"
+  },
+  "minPlayers": 30,
+  "maxPlayers": 100,
+  "lobbyCountdownSec": 30,
+  "fullLobbyFastStartSec": 10,
+  "cancelCountdownBelowMin": true,
+  "keepOverflowStagedForNextMatch": true,
+  "dropDurationSec": 5,
+  "dropMode": "broom_descent",
+  "dropAltitude": 66,
+  "lethalPvpOnlyInActive": true,
+  "failClosedPvpProtection": true,
+  "wipeSpellsOnStart": true,
+  "stormTickIntervalMs": 1000,
+  "startingWiggenweldCount": 1,
+  "baseSpells": [
+    "Protego",
+    "Stupefy"
+  ],
+  "stormPhases": [
+    {
+      "phase": 1,
+      "label": "Outer Highlands Squall",
+      "radius": 2200,
+      "waitSeconds": 180,
+      "shrinkSeconds": 180,
+      "damagePerSecond": 1
+    },
+    {
+      "phase": 2,
+      "label": "Valley Dementor Fog",
+      "radius": 1420,
+      "waitSeconds": 120,
+      "shrinkSeconds": 120,
+      "damagePerSecond": 2
+    },
+    {
+      "phase": 3,
+      "label": "Highlands Chill",
+      "radius": 820,
+      "waitSeconds": 90,
+      "shrinkSeconds": 90,
+      "damagePerSecond": 5
+    },
+    {
+      "phase": 4,
+      "label": "Dementor Swarm",
+      "radius": 360,
+      "waitSeconds": 60,
+      "shrinkSeconds": 60,
+      "damagePerSecond": 8
+    },
+    {
+      "phase": 5,
+      "label": "Soul Collapse",
+      "radius": 75,
+      "waitSeconds": 45,
+      "shrinkSeconds": 60,
+      "damagePerSecond": 10
+    }
+  ],
+  "stormDynamics": {
+    "mode": "full_procedural_random",
+    "avoidRepeatingLastCircle": true,
+    "perPhaseDriftPulls": true,
+    "phasePullEccentricity": 0.76,
+    "finalCenterJitterMeters": 360,
+    "proceduralBoundsRatio": 0.78,
+    "timingVariancePct": 18,
+    "enableMovingFinalZone": true,
+    "finalZoneShiftMeters": 220
+  },
+  "armorTiers": [
+    {
+      "tier": "common",
+      "robeName": "Reinforced Prison Tunic",
+      "itemId": "armor_robe_common",
+      "armorMin": 25,
+      "armorMax": 35
+    },
+    {
+      "tier": "rare",
+      "robeName": "Stolen Auror Mantle",
+      "itemId": "armor_robe_rare",
+      "armorMin": 50,
+      "armorMax": 70
+    },
+    {
+      "tier": "epic",
+      "robeName": "Ministry Battle Robes",
+      "itemId": "armor_robe_epic",
+      "armorMin": 80,
+      "armorMax": 100
+    }
+  ],
+  "potionTiers": {
+    "common": [
+      {
+        "id": "wiggenweld",
+        "name": "Wiggenweld",
+        "effect": "Restores health (+50 HP)",
+        "weight": 42
+      },
+      {
+        "id": "edurus",
+        "name": "Edurus",
+        "effect": "Rocky skin defense (+30 temporary shield)",
+        "weight": 26
+      }
+    ],
+    "rare": [
+      {
+        "id": "wiggenweld",
+        "name": "Wiggenweld",
+        "effect": "Restores health (+50 HP)",
+        "weight": 42
+      },
+      {
+        "id": "edurus",
+        "name": "Edurus",
+        "effect": "Rocky skin defense (+30 temporary shield)",
+        "weight": 26
+      },
+      {
+        "id": "maxima",
+        "name": "Maxima",
+        "effect": "Empowers spell damage (+35% for 20s)",
+        "weight": 18
+      },
+      {
+        "id": "invisibility",
+        "name": "Invisibility",
+        "effect": "Conceals prisoner from sight & blips (12s)",
+        "weight": 14
+      }
+    ],
+    "epic": [
+      {
+        "id": "wiggenweld",
+        "name": "Wiggenweld",
+        "effect": "Restores health (+50 HP)",
+        "weight": 42
+      },
+      {
+        "id": "edurus",
+        "name": "Edurus",
+        "effect": "Rocky skin defense (+30 temporary shield)",
+        "weight": 26
+      },
+      {
+        "id": "maxima",
+        "name": "Maxima",
+        "effect": "Empowers spell damage (+35% for 20s)",
+        "weight": 18
+      },
+      {
+        "id": "invisibility",
+        "name": "Invisibility",
+        "effect": "Conceals prisoner from sight & blips (12s)",
+        "weight": 14
+      }
+    ]
+  },
+  "spellTiers": {
+    "common": [
+      {
+        "id": "confringo",
+        "name": "Confringo",
+        "category": "Damage",
+        "weight": 28,
+        "cooldownSec": 12
+      },
+      {
+        "id": "diffindo",
+        "name": "Diffindo",
+        "category": "Damage",
+        "weight": 26,
+        "cooldownSec": 14
+      },
+      {
+        "id": "expelliarmus",
+        "name": "Expelliarmus",
+        "category": "Damage",
+        "weight": 24,
+        "cooldownSec": 10
+      },
+      {
+        "id": "accio",
+        "name": "Accio",
+        "category": "Force",
+        "weight": 20,
+        "cooldownSec": 9
+      },
+      {
+        "id": "depulso",
+        "name": "Depulso",
+        "category": "Force",
+        "weight": 18,
+        "cooldownSec": 10
+      },
+      {
+        "id": "levioso",
+        "name": "Levioso",
+        "category": "Control",
+        "weight": 18,
+        "cooldownSec": 8
+      }
+    ],
+    "rare": [
+      {
+        "id": "confringo",
+        "name": "Confringo",
+        "category": "Damage",
+        "weight": 28,
+        "cooldownSec": 12
+      },
+      {
+        "id": "diffindo",
+        "name": "Diffindo",
+        "category": "Damage",
+        "weight": 26,
+        "cooldownSec": 14
+      },
+      {
+        "id": "bombarda",
+        "name": "Bombarda",
+        "category": "Damage",
+        "weight": 20,
+        "cooldownSec": 18
+      },
+      {
+        "id": "transformation",
+        "name": "Transformation",
+        "category": "Transfiguration",
+        "weight": 16,
+        "cooldownSec": 20
+      },
+      {
+        "id": "expelliarmus",
+        "name": "Expelliarmus",
+        "category": "Damage",
+        "weight": 24,
+        "cooldownSec": 10
+      },
+      {
+        "id": "accio",
+        "name": "Accio",
+        "category": "Force",
+        "weight": 20,
+        "cooldownSec": 9
+      },
+      {
+        "id": "depulso",
+        "name": "Depulso",
+        "category": "Force",
+        "weight": 18,
+        "cooldownSec": 10
+      }
+    ],
+    "epic": [
+      {
+        "id": "confringo",
+        "name": "Confringo",
+        "category": "Damage",
+        "weight": 28,
+        "cooldownSec": 12
+      },
+      {
+        "id": "diffindo",
+        "name": "Diffindo",
+        "category": "Damage",
+        "weight": 26,
+        "cooldownSec": 14
+      },
+      {
+        "id": "bombarda",
+        "name": "Bombarda",
+        "category": "Damage",
+        "weight": 20,
+        "cooldownSec": 18
+      },
+      {
+        "id": "transformation",
+        "name": "Transformation",
+        "category": "Transfiguration",
+        "weight": 16,
+        "cooldownSec": 20
+      }
+    ]
+  },
+  "lootWeights": {
+    "common": {
+      "armoredRobe": 30,
+      "combatPotion": 40,
+      "spellScroll": 30
+    },
+    "rare": {
+      "armoredRobe": 28,
+      "combatPotion": 32,
+      "spellScroll": 40
+    },
+    "epic": {
+      "armoredRobe": 30,
+      "combatPotion": 25,
+      "spellScroll": 45
+    }
+  },
+  "lootRotation": {
+    "randomizeEachMatch": true,
+    "activeChestSpawnPct": 75,
+    "shuffleChestTiersPerMatch": true,
+    "tierDistribution": {
+      "common": 50,
+      "rare": 32,
+      "epic": 18
+    },
+    "chestPositionJitterMeters": 48,
+    "wildBonusChestCount": 6,
+    "rotateHotLootZone": true,
+    "hotZoneRadiusMeters": 440,
+    "randomizeEvidenceOrder": true
+  },
+  "evidenceDrops": {
+    "enabled": true,
+    "beamLabel": "Ministry Evidence Drop",
+    "beamColorHex": "#FBBF24",
+    "announceGlobally": true,
+    "startOnStormPhase": 2,
+    "spawnIntervalSec": 90,
+    "maxActiveDrops": 2,
+    "unlockChannelSec": 6,
+    "felixFelicisChancePct": 85,
+    "felixFelicisDurationSec": 45,
+    "unforgivableSpells": [
+      "Crucio",
+      "Avada Kedavra"
+    ],
+    "unforgivableCharges": 1,
+    "revokeAfterSingleCast": true
+  },
+  "bounty": {
+    "enabled": true,
+    "minEliminationsToTrigger": 3,
+    "rewardGalleons": 150,
+    "pingIntervalSec": 20,
+    "pingRadiusMeters": 145,
+    "announceGlobally": true
+  },
+  "matchEnd": {
+    "victorySummarySec": 12,
+    "victoryBannerTitle": "Azkaban Escaped — Breakout Champion",
+    "showMatchLeaderboard": true,
+    "announceWinnerGlobally": true,
+    "eliminatedMode": "spectate_until_end",
+    "allowEliminatedSpectatorToggle": true,
+    "persistMatchStats": true,
+    "grantWinnerGalleonBonus": true,
+    "winnerGalleonReward": 500,
+    "cleanupLootAndBeams": true,
+    "wipeMatchGearAndSpells": true,
+    "returnAllToAzkaban": true,
+    "reapplyPrisonClothing": true,
+    "autoRequeueSurvivors": true,
+    "postMatchIntermissionSec": 8
+  },
+  "admin": {
+    "enabled": true,
+    "rootAdminDiscordId": "",
+    "commandPrefix": "/br",
+    "enableInGamePanel": true,
+    "adminPanelKeybind": "F9",
+    "staffMembers": [],
+    "allowModeratorsForceStart": false,
+    "allowModeratorsBan": false,
+    "announceAdminActionsToStaff": true,
+    "logAuditTrail": true,
+    "protectRootAdmin": true
+  },
+  "discordBot": {
+    "enabled": true,
+    "serverDisplayName": "Azkaban Breakout · Highlands BR",
+    "bindHost": "127.0.0.1",
+    "statusPort": 3777,
+    "statusEndpointPath": "/status",
+    "pollIntervalSec": 15,
+    "guildId": "",
+    "statusChannelId": "",
+    "updatePresence": true,
+    "showMatchDetails": true,
+    "accentColorHex": "#D4AF37",
+    "botTokenEnvVar": "DISCORD_BOT_TOKEN",
+    "statusAuthEnvVar": "AZKABAN_STATUS_SECRET"
+  },
+  "spawnPoints": [
+    {
+      "id": "sp-1",
+      "label": "North Ford Bog",
+      "x": -180,
+      "y": -1680,
+      "z": 28
+    },
+    {
+      "id": "sp-2",
+      "label": "Forbidden Forest West",
+      "x": -960,
+      "y": -880,
+      "z": 46
+    },
+    {
+      "id": "sp-3",
+      "label": "Hogsmeade Station",
+      "x": 520,
+      "y": -740,
+      "z": 54
+    },
+    {
+      "id": "sp-4",
+      "label": "Hogwarts Quidditch Pitch",
+      "x": -340,
+      "y": -260,
+      "z": 72
+    },
+    {
+      "id": "sp-5",
+      "label": "Feldcroft Hamlet",
+      "x": -1240,
+      "y": 460,
+      "z": 38
+    },
+    {
+      "id": "sp-6",
+      "label": "Hogwarts Valley Bridge",
+      "x": 240,
+      "y": 420,
+      "z": 42
+    },
+    {
+      "id": "sp-7",
+      "label": "South Sea Bog",
+      "x": 880,
+      "y": 740,
+      "z": 26
+    },
+    {
+      "id": "sp-8",
+      "label": "Poidsear Coast Cliffs",
+      "x": 1120,
+      "y": 1320,
+      "z": 48
+    },
+    {
+      "id": "sp-9",
+      "label": "Manor Cape Ruins",
+      "x": 260,
+      "y": 1640,
+      "z": 34
+    },
+    {
+      "id": "sp-10",
+      "label": "Clagmar Castle Overlook",
+      "x": 1520,
+      "y": 1680,
+      "z": 62
+    },
+    {
+      "id": "sp-11",
+      "label": "Upper Hogsfield Ridge",
+      "x": 760,
+      "y": -1280,
+      "z": 52
+    },
+    {
+      "id": "sp-12",
+      "label": "Aranshire Meadow",
+      "x": 920,
+      "y": -180,
+      "z": 44
+    },
+    {
+      "id": "sp-13",
+      "label": "Brocburrow Clearing",
+      "x": 1260,
+      "y": 240,
+      "z": 46
+    },
+    {
+      "id": "sp-14",
+      "label": "Irondale Valley",
+      "x": -340,
+      "y": 1080,
+      "z": 36
+    }
+  ],
+  "lootChests": [
+    {
+      "id": "ch-1",
+      "label": "Hogwarts Bell Tower Vault",
+      "tier": "epic",
+      "x": -190,
+      "y": -120,
+      "z": 98
+    },
+    {
+      "id": "ch-2",
+      "label": "Hogsmeade Auror Post",
+      "tier": "epic",
+      "x": 380,
+      "y": -690,
+      "z": 58
+    },
+    {
+      "id": "ch-3",
+      "label": "Forbidden Forest Lair",
+      "tier": "epic",
+      "x": -820,
+      "y": -760,
+      "z": 44
+    },
+    {
+      "id": "ch-4",
+      "label": "Clagmar Castle Treasury",
+      "tier": "epic",
+      "x": 1460,
+      "y": 1610,
+      "z": 66
+    },
+    {
+      "id": "ch-5",
+      "label": "Feldcroft Catacomb Arch",
+      "tier": "rare",
+      "x": -1160,
+      "y": 520,
+      "z": 40
+    },
+    {
+      "id": "ch-6",
+      "label": "Black Lake Boathouse",
+      "tier": "rare",
+      "x": -240,
+      "y": 160,
+      "z": 22
+    },
+    {
+      "id": "ch-7",
+      "label": "Keenbridge Watchtower",
+      "tier": "rare",
+      "x": 160,
+      "y": 560,
+      "z": 46
+    },
+    {
+      "id": "ch-8",
+      "label": "Poidsear Coastal Fort",
+      "tier": "rare",
+      "x": 1080,
+      "y": 1220,
+      "z": 52
+    },
+    {
+      "id": "ch-9",
+      "label": "Pitt-Upon-Ford Mill",
+      "tier": "common",
+      "x": -240,
+      "y": -1580,
+      "z": 30
+    },
+    {
+      "id": "ch-10",
+      "label": "Upper Hogsfield Barn",
+      "tier": "common",
+      "x": 640,
+      "y": -1120,
+      "z": 48
+    },
+    {
+      "id": "ch-11",
+      "label": "Lower Hogsfield Cottage",
+      "tier": "common",
+      "x": 240,
+      "y": 40,
+      "z": 36
+    },
+    {
+      "id": "ch-12",
+      "label": "Brocburrow Market Cart",
+      "tier": "common",
+      "x": 960,
+      "y": 120,
+      "z": 42
+    },
+    {
+      "id": "ch-13",
+      "label": "Irondale Mine Shaft",
+      "tier": "common",
+      "x": -420,
+      "y": 980,
+      "z": 34
+    },
+    {
+      "id": "ch-14",
+      "label": "Marunweem Lake Pier",
+      "tier": "common",
+      "x": 760,
+      "y": 1420,
+      "z": 24
+    }
+  ],
+  "evidenceDropZones": [
+    {
+      "id": "ev-1",
+      "label": "Hogwarts Courtyard Plaza",
+      "x": -120,
+      "y": -210,
+      "z": 74
+    },
+    {
+      "id": "ev-2",
+      "label": "Hogsmeade Town Square",
+      "x": 420,
+      "y": -640,
+      "z": 56
+    },
+    {
+      "id": "ev-3",
+      "label": "Forbidden Forest Clearing",
+      "x": -640,
+      "y": -620,
+      "z": 48
+    },
+    {
+      "id": "ev-4",
+      "label": "Central Valley Crossroads",
+      "x": 110,
+      "y": 360,
+      "z": 44
+    },
+    {
+      "id": "ev-5",
+      "label": "Feldcroft Overlook",
+      "x": -940,
+      "y": 420,
+      "z": 52
+    },
+    {
+      "id": "ev-6",
+      "label": "Poidsear Ridge",
+      "x": 940,
+      "y": 1080,
+      "z": 58
+    }
+  ],
+  "finalCircles": [
+    {
+      "id": "fc-1",
+      "zoneName": "Hogwarts Castle Grounds",
+      "x": -180,
+      "y": -160,
+      "z": 76,
+      "weight": 15
+    },
+    {
+      "id": "fc-2",
+      "zoneName": "Hogsmeade Village Square",
+      "x": 440,
+      "y": -690,
+      "z": 56,
+      "weight": 15
+    },
+    {
+      "id": "fc-3",
+      "zoneName": "Forbidden Forest Sanctuary",
+      "x": -920,
+      "y": -860,
+      "z": 48,
+      "weight": 15
+    },
+    {
+      "id": "fc-4",
+      "zoneName": "North Ford Bog Heights",
+      "x": -160,
+      "y": -1580,
+      "z": 34,
+      "weight": 12
+    },
+    {
+      "id": "fc-5",
+      "zoneName": "Upper Hogsfield Valley",
+      "x": 760,
+      "y": -1240,
+      "z": 52,
+      "weight": 12
+    },
+    {
+      "id": "fc-6",
+      "zoneName": "Brocburrow Outskirts",
+      "x": 1220,
+      "y": 220,
+      "z": 46,
+      "weight": 12
+    },
+    {
+      "id": "fc-7",
+      "zoneName": "Hogwarts Valley Ruins",
+      "x": 210,
+      "y": 460,
+      "z": 44,
+      "weight": 14
+    },
+    {
+      "id": "fc-8",
+      "zoneName": "Feldcroft Highlands",
+      "x": -1120,
+      "y": 480,
+      "z": 42,
+      "weight": 14
+    },
+    {
+      "id": "fc-9",
+      "zoneName": "Irondale Gorge",
+      "x": -360,
+      "y": 1080,
+      "z": 38,
+      "weight": 12
+    },
+    {
+      "id": "fc-10",
+      "zoneName": "Poidsear Coastline",
+      "x": 1040,
+      "y": 1260,
+      "z": 48,
+      "weight": 12
+    },
+    {
+      "id": "fc-11",
+      "zoneName": "Manor Cape Overlook",
+      "x": 280,
+      "y": 1580,
+      "z": 38,
+      "weight": 12
+    },
+    {
+      "id": "fc-12",
+      "zoneName": "Clagmar Bluff",
+      "x": 1480,
+      "y": 1620,
+      "z": 62,
+      "weight": 12
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "name": "hmp-azkaban-br",
+  "version": "1.0.0",
+  "description": "Azkaban Breakout — Full-World Battle Royale gamemode for ArcaneMP Foundations",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "dist/server/index.js",
+  "mafiahub": {
+    "serverScripts": [
+      "dist/server/index.js"
+    ],
+    "clientScripts": [
+      "dist/client/index.js"
+    ],
+    "files": [
+      "dist/client/index.js",
+      "ui/**"
+    ],
+    "resourceDependencies": [
+      {
+        "name": "hmp-mysql",
+        "optional": true
+      },
+      {
+        "name": "hmp-lib",
+        "optional": true
+      },
+      {
+        "name": "hmp-core",
+        "optional": true
+      },
+      {
+        "name": "hmp-characters",
+        "optional": true
+      },
+      {
+        "name": "hmp-spawn",
+        "optional": true
+      },
+      {
+        "name": "hmp-ui",
+        "optional": true
+      },
+      {
+        "name": "hmp-blips",
+        "optional": true
+      },
+      {
+        "name": "hmp-inventory",
+        "optional": true
+      },
+      {
+        "name": "hmp-pvp",
+        "optional": true
+      },
+      {
+        "name": "hmp-spells",
+        "optional": true
+      },
+      {
+        "name": "hmp-mounts",
+        "optional": true
+      },
+      {
+        "name": "hmp-activities",
+        "optional": true
+      },
+      {
+        "name": "hmp-loot",
+        "optional": true
+      }
+    ],
+    "errorBehavior": "continue",
+    "priority": -300
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  },
+  "scripts": {
+    "build": "esbuild server/index.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/server/index.js --legal-comments=inline && esbuild client/index.ts --bundle --platform=browser --target=es2022 --format=iife --outfile=dist/client/index.js --legal-comments=inline",
+    "watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "arcaneFoundations": {
+    "resource": "hmp-azkaban-br",
+    "requires": [
+      "hmp-lib",
+      "hmp-core",
+      "hmp-characters",
+      "hmp-spawn"
+    ],
+    "optionalIntegrations": [
+      "hmp-inventory",
+      "hmp-mounts",
+      "hmp-activities",
+      "hmp-pvp",
+      "hmp-spells",
+      "hmp-loot",
+      "hmp-blips",
+      "hmp-ui"
+    ],
+    "configFile": "data/hmp-azkaban-br.json"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "hmp-azkaban-br-discord-status-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live Discord status bot for Azkaban Breakout (updates a single persistent status embed with server online state, player counts, and current match stage).",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
